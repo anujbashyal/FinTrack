@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinTrack — Transactions</title>
+  <link rel="stylesheet" href="{% static 'transactions/css/style.css' %}">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar-brand">FinTrack</div>
+    <nav>
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <a href="{% url 'transaction_list' %}" class="active">Transactions</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>All Transactions</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Category</th>
+          <th>Description</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2026-07-10</td>
+          <td>Salary</td>
+          <td>Monthly salary</td>
+          <td class="amount positive">+$3,500.00</td>
+        </tr>
+        <tr>
+          <td>2026-07-11</td>
+          <td>Rent</td>
+          <td>July rent</td>
+          <td class="amount negative">-$1,200.00</td>
+        </tr>
+        <tr>
+          <td>2026-07-12</td>
+          <td>Food</td>
+          <td>Groceries</td>
+          <td class="amount negative">-$85.50</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+</body>
+</html>
