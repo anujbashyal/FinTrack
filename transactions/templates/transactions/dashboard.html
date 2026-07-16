@@ -1,68 +1,50 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FinTrack — Dashboard</title>
-  <link rel="stylesheet" href="{% static 'transactions/css/style.css' %}">
-</head>
-<body>
+{% extends 'transactions/base.html' %}
 
-  <header class="navbar">
-    <div class="navbar-brand">FinTrack</div>
-    <nav>
-      <a href="{% url 'dashboard' %}" class="active">Dashboard</a>
-      <a href="{% url 'transaction_list' %}">Transactions</a>
-    </nav>
-  </header>
+{% block title %}Dashboard — FinTrack{% endblock %}
 
-  <main class="container">
-    <h1>Dashboard</h1>
+{% block content %}
+<h1>Dashboard</h1>
 
-    <section class="summary-cards">
-      <div class="card income">
-        <p class="card-label">Total Income</p>
-        <p class="card-value">$4,250.00</p>
-      </div>
-      <div class="card expense">
-        <p class="card-label">Total Expense</p>
-        <p class="card-value">$2,180.50</p>
-      </div>
-      <div class="card balance">
-        <p class="card-label">Balance</p>
-        <p class="card-value">$2,069.50</p>
-      </div>
-    </section>
+<section class="summary-cards">
+  <div class="card income">
+    <p class="card-label">Total Income</p>
+    <p class="card-value">$4,250.00</p>
+  </div>
+  <div class="card expense">
+    <p class="card-label">Total Expense</p>
+    <p class="card-value">$2,180.50</p>
+  </div>
+  <div class="card balance">
+    <p class="card-label">Balance</p>
+    <p class="card-value">$2,069.50</p>
+  </div>
+</section>
 
-    <section class="recent-transactions">
-      <h2>Recent Transactions</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Category</th>
-            <th>Description</th>
-            <th>Amount</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>2026-07-10</td>
-            <td>Salary</td>
-            <td>Monthly salary</td>
-            <td class="amount positive">+$3,500.00</td>
-          </tr>
-          <tr>
-            <td>2026-07-11</td>
-            <td>Rent</td>
-            <td>July rent</td>
-            <td class="amount negative">-$1,200.00</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-  </main>
-
-</body>
-</html>
+<section class="recent-transactions">
+  <h2>Recent Transactions</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Category</th>
+        <th>Description</th>
+        <th>Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2026-07-10</td>
+        <td>Salary</td>
+        <td>Monthly salary</td>
+        <td class="amount positive">+$3,500.00</td>
+      </tr>
+      <tr>
+        <td>2026-07-11</td>
+        <td>Rent</td>
+        <td>July rent</td>
+        <td class="amount negative">-$1,200.00</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}
